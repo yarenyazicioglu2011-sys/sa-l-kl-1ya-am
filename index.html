@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healty life — Bilimsel Sağlık & Kişisel Yaşam Mimarisi</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            // 30-60-10 Palette
+            dominant: {
+              bg: '#F8FAFC',      // %60 Ana zemin
+              surface: '#FFFFFF', // %60 Kart yüzeyi
+              subtle: '#F1F5F9',  // %60 Yumuşak ayrım
+            },
+            secondary: {
+              navy: '#0F2942',    // %30 İkincil güven laciverti
+              slate: '#334155',   // %30 İkincil metin/yapı
+              mist: '#E6F4F1',    // %30 İkincil yumuşak teal zemin
+            },
+            accent: {
+              DEFAULT: '#0D9488', // %10 Vurgu zümrüt-turkuaz
+              bright: '#14B8A6',  // %10 Parlak vurgu
+              dark: '#0F766E',    // %10 Koyu vurgu
+            }
+          },
+          boxShadow: {
+            'premium': '0 20px 50px -12px rgba(15, 41, 66, 0.08)',
+            'card-hover': '0 24px 48px -12px rgba(13, 148, 136, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Özel CSS Animasyonları & SVG Arka Plan Dokusu -->
+  <style>
+    :root {
+      --bg-60: #F8FAFC;
+      --sec-30: #0F2942;
+      --acc-10: #0D9488;
+    }
+
+    body {
+      background-color: var(--bg-60);
+      color: var(--sec-30);
+      overflow-x: hidden;
+    }
+
+    /* SVG Tabanlı İnce Geometrik & Dalga Dokusu (Açık Zemin) */
+    .svg-texture-light {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%230F2942' stroke-opacity='0.035' stroke-width='1'%3E%3Cpath d='M0 60 Q 30 30, 60 60 T 120 60'/%3E%3Cpath d='M0 90 Q 30 60, 60 90 T 120 90'/%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%230D9488' fill-opacity='0.14' stroke='none'/%3E%3Ccircle cx='90' cy='30' r='1.5' fill='%230F2942' fill-opacity='0.12' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    /* SVG Tabanlı İnce Dalga & Halka Dokusu (Koyu Zemin) */
+    .svg-texture-dark {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%2314B8A6' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M0 70 C 35 35, 105 105, 140 70'/%3E%3Ccircle cx='70' cy='70' r='28' stroke-dasharray='3 5'/%3E%3Ccircle cx='70' cy='70' r='2' fill='%2314B8A6' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 140px 140px;
+    }
+
+    /* Yumuşak Arka Plan Işık Küreleri */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatSlow 13s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-secondary {
+      animation-delay: -5s;
+      animation-duration: 17s;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(24px, -28px) scale(1.05); }
+      100% { transform: translate(-18px, 18px) scale(0.98); }
+    }
+
+    @keyframes fadeInCard {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll Reveal Animasyonu */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glassmorphism Nav */
+    .glass-nav {
+      background: rgba(248, 250, 252, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(15, 41, 66, 0.06);
+    }
+
+    /* Interaktif Kart Parlama Efekti */
+    .shine-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
+    }
+
+    .shine-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+      );
+      transform: skewX(-20deg);
+      transition: left 0.75s ease;
+      pointer-events: none;
+    }
+
+    .shine-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .shine-card:hover::before {
+      left: 150%;
+    }
+
+    /* Spor Seçim Butonu Aktif Durumu */
+    .sport-pill.active {
+      background-color: #0F2942;
+      color: #FFFFFF;
+      border-color: #0F2942;
+      box-shadow: 0 10px 24px -6px rgba(15, 41, 66, 0.28);
+    }
+
+    .sport-pill.active .sport-badge {
+      background-color: #0D9488;
+      color: #FFFFFF;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0D9488;
+    }
+  </style>
+</head>
+<body class="antialiased svg-texture-light selection:bg-accent/20 selection:text-secondary-navy">
+
+  <!-- Üst Okuma / İlerleme Çubuğu -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-accent to-accent-bright z-50 transition-all duration-150" style="width: 0%;"></div>
+
+  <!-- Navigasyon -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo & Marka Adı -->
+      <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-center overflow-hidden p-1 transition-transform duration-300 group-hover:scale-105">
+          <img
+            src="logo.jpg"
+            alt="Healty life logosu"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-secondary-navy text-lg">HL</span>
+        </div>
+        <div>
+          <span class="block font-display font-extrabold text-xl tracking-tight text-secondary-navy leading-none">
+            Healty life
+          </span>
+          <span class="block text-[11px] font-medium tracking-wider uppercase text-accent mt-1">
+            Kanıta Dayalı Yaşam & Performans
+          </span>
+        </div>
+      </a>
+
+      <!-- Masaüstü Menü -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-secondary-slate">
+        <a href="#temeller" class="hover:text-accent transition-colors">Sağlık Temelleri</a>
+        <a href="#vucut-bilimi" class="hover:text-accent transition-colors">İnsan Vücudu & Bilim</a>
+        <a href="#program-olusturucu" class="hover:text-accent transition-colors">Haftalık Program</a>
+        <a href="#bilimsel-notlar" class="hover:text-accent transition-colors">Bilimsel İlkeler</a>
+      </nav>
+
+      <!-- Hızlı CTA -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#program-olusturucu"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-dark text-white text-sm font-semibold shadow-md shadow-accent/20 transition-all duration-300 hover:-translate-y-0.5"
+        >
+          <span>Program Hazırla</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BÖLÜMÜ -->
+  <section class="relative pt-14 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+    <!-- Arka Plan SVG Vektör Dekorasyonu -->
+    <svg class="hidden lg:block absolute right-0 top-10 w-[540px] h-[540px] text-accent/10 pointer-events-none z-0" viewBox="0 0 540 540" fill="none" aria-hidden="true">
+      <circle cx="320" cy="220" r="180" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 8" />
+      <circle cx="320" cy="220" r="125" stroke="#0F2942" stroke-opacity="0.06" stroke-width="1.5" />
+      <path d="M90 360 C 190 250, 340 290, 480 140" stroke="currentColor" stroke-width="2" />
+    </svg>
+
+    <div class="ambient-orb w-96 h-96 bg-accent/15 -top-20 -right-24"></div>
+    <div class="ambient-orb ambient-orb-secondary w-96 h-96 bg-secondary-navy/10 top-40 -left-28"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Sol Metin -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-secondary-mist border border-accent/20 text-secondary-navy text-xs font-semibold">
+          <svg class="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Sirkadiyen Ritim, Hücresel Yenilenme ve Akıllı Spor Planlaması</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.45rem] text-secondary-navy leading-[1.12] tracking-tight">
+          Bedeninizin Biyolojik Ritmine Uyumlu <span class="text-accent">Sürdürülebilir Sağlık</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-secondary-slate leading-relaxed max-w-2xl">
+          <strong>Healty life</strong>; uyku mimarisi, dengeli beslenme, hedefe yönelik spor ve insan fizyolojisine dayalı bilimsel bilgileri bir araya getirir. Haftanın her gününe farklı bir biyolojik odak tanımlayan kişisel programınızla gelişimi tekdüzelikten kurtarır.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href="#program-olusturucu"
+            class="px-6 py-3.5 rounded-2xl bg-secondary-navy hover:bg-secondary-slate text-white font-semibold text-sm shadow-premium transition-all duration-300 hover:-translate-y-0.5 inline-flex items-center gap-2"
+          >
+            <span>Kişisel Haftalık Programımı Oluştur</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a
+            href="#temeller"
+            class="px-6 py-3.5 rounded-2xl bg-dominant-surface hover:bg-secondary-mist/60 text-secondary-navy border border-slate-200 font-semibold text-sm transition-all duration-300"
+          >
+            Bilimsel Modülleri İncele
+          </a>
+        </div>
+
+        <!-- Güven Göstergeleri -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-xl">
+          <div>
+            <div class="font-display font-extrabold text-2xl text-secondary-navy">7 / 7</div>
+            <div class="text-xs text-secondary-slate mt-0.5">Her Gün Farklı Hedef</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl text-accent">90 dk</div>
+            <div class="text-xs text-secondary-slate mt-0.5">Doğal Uyku Döngüsü</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl text-secondary-navy">4 Temel</div>
+            <div class="text-xs text-secondary-slate mt-0.5">Fizyolojik Sütun</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ Marka & Canlı Sağlık Özet Kartı -->
+      <div class="lg:col-span-5">
+        <div class="bg-dominant-surface rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-premium shine-card">
+          <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+            <div class="flex items-center gap-3.5">
+              <img
+                src="logo.jpg"
+                alt="Healty life"
+                class="w-14 h-14 rounded-2xl object-contain bg-dominant-bg p-1.5 border border-slate-200/70"
+                onerror="this.style.display='none'"
+              />
+              <div>
+                <h2 class="font-display font-bold text-lg text-secondary-navy">Healty life</h2>
+                <p class="text-xs text-secondary-slate">Günlük Homeostaz Paneli</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Aktif Denge
+            </span>
+          </div>
+
+          <div class="mt-6 space-y-4">
+            <div class="flex items-center justify-between text-xs font-semibold text-secondary-slate">
+              <span>ÖRNEK BİYOLOJİK ODAK</span>
+              <span class="text-accent">30-60-10 Dengeli Mimari</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-secondary-mist/70 border border-accent/15 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-accent inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                  </svg>
+                  Uyku & Sirkadiyen
+                </span>
+                <span class="text-xs font-semibold text-secondary-navy">7.5 - 8.5 Saat</span>
+              </div>
+              <p class="text-sm text-secondary-navy font-medium">
+                Sabah gün ışığı ile kortizol zirvesi, akşam melatonin salınımı için ekran ve kafein sınırı.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-dominant-bg border border-slate-200/70 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-secondary-navy inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                  Beslenme & Metabolizma
+                </span>
+                <span class="text-xs font-semibold text-accent">Lif + Protein + Hidrasyon</span>
+              </div>
+              <p class="text-sm text-secondary-slate">
+                Kan şekeri dalgalanmalarını sınırlayan dengeli öğünler ve vücut ağırlığına göre su dengesi.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-2xl bg-secondary-navy text-white">
+                <div class="text-[11px] uppercase tracking-wider text-teal-300 font-semibold">Spor Adaptasyonu</div>
+                <div class="font-display font-bold text-base mt-1">Kademeli Yüklenme</div>
+                <div class="text-xs text-slate-300 mt-1">Aşırı yorgunluk olmadan gelişim</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-dominant-subtle border border-slate-200/80">
+                <div class="text-[11px] uppercase tracking-wider text-accent font-semibold">İnsan Vücudu</div>
+                <div class="font-display font-bold text-base text-secondary-navy mt-1">Sistem Uyumu</div>
+                <div class="text-xs text-secondary-slate mt-1">Sinir, kas ve dolaşım dengesi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 TEMEL ALAN -->
+  <section id="temeller" class="py-20 bg-dominant-surface border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14 reveal-item">
+        <span class="text-xs font-bold uppercase tracking-widest text-accent">Temel Yaşam Sütunları</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-secondary-navy mt-2">
+          Uyku, Beslenme, Spor ve İnsan Vücudu Bir Arada
+        </h2>
+        <p class="text-secondary-slate mt-3 text-base leading-relaxed">
+          Sağlık tek bir alışkanlıkla değil, birbirini besleyen fizyolojik sistemlerle inşa edilir. Her kartta bilimsel dayanağı ve günlük uygulanabilir adımları inceleyebilirsiniz.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 mb-8 reveal-item" id="pillarTabs">
+        <button type="button" data-filter="all" class="pillar-btn px-4 py-2 rounded-xl text-sm font-semibold bg-secondary-navy text-white transition-all">
+          Tümü (4 Alan)
+        </button>
+        <button type="button" data-filter="sleep" class="pillar-btn px-4 py-2 rounded-xl text-sm font-semibold bg-dominant-bg text-secondary-slate hover:bg-secondary-mist transition-all">
+          Uyku Düzeni
+        </button>
+        <button type="button" data-filter="nutrition" class="pillar-btn px-4 py-2 rounded-xl text-sm font-semibold bg-dominant-bg text-secondary-slate hover:bg-secondary-mist transition-all">
+          Beslenme
+        </button>
+        <button type="button" data-filter="sport" class="pillar-btn px-4 py-2 rounded-xl text-sm font-semibold bg-dominant-bg text-secondary-slate hover:bg-secondary-mist transition-all">
+          Spor & Hareket
+        </button>
+        <button type="button" data-filter="body" class="pillar-btn px-4 py-2 rounded-xl text-sm font-semibold bg-dominant-bg text-secondary-slate hover:bg-secondary-mist transition-all">
+          İnsan Vücudu
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6" id="pillarsGrid">
+        <!-- 1. Uyku Düzeni -->
+        <article data-pillar="sleep" class="pillar-card reveal-item shine-card p-7 rounded-3xl bg-dominant-bg border border-slate-200/80 hover:border-accent/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-secondary-navy text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-secondary-mist text-secondary-navy">
+              Uyku Düzeni & Sirkadiyen Ritim
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-secondary-navy mt-5">
+            Derin ve REM Uykusu ile Hücresel Onarım
+          </h3>
+          <p class="text-sm text-secondary-slate mt-2.5 leading-relaxed">
+            Uyku sırasında beyindeki glinfatik sistem metabolik atıkları temizler, büyüme hormonu salınımı doku onarımını destekler ve bağışıklık yanıtı güçlenir. Her gün benzer saatlerde uyanmak biyolojik saati sabitler.
+          </p>
+          <ul class="mt-4 space-y-2 text-xs sm:text-sm text-secondary-slate">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Yatmadan 60-90 dakika önce parlak ekranları azaltın.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Yatak odası sıcaklığını serin (yaklaşık 18-20°C) tutun.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Öğleden sonraki saatlerde kafein alımını sınırlayın.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 2. Beslenme -->
+        <article data-pillar="nutrition" class="pillar-card reveal-item shine-card p-7 rounded-3xl bg-dominant-bg border border-slate-200/80 hover:border-accent/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-accent text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent-dark">
+              Bilimsel Beslenme
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-secondary-navy mt-5">
+            Makro Denge, Mikrobiyota ve Kan Şekeri Kararlılığı
+          </h3>
+          <p class="text-sm text-secondary-slate mt-2.5 leading-relaxed">
+            Yeterli protein kas ve doku sentezini korurken, çözünür lifler bağırsak mikrobiyotasını besler ve öğün sonrası glikoz dalgalanmalarını yumuşatır. Omega-3 yağ asitleri ve polifenoller inflamasyon dengesine katkı sağlar.
+          </p>
+          <ul class="mt-4 space-y-2 text-xs sm:text-sm text-secondary-slate">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Her ana öğünde kaliteli protein + lifli sebze/tam tahıl dengeleyin.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Güne su ile başlayın; terleme ve aktiviteye göre sıvı artırın.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Aşırı işlenmiş şeker ve trans yağları günlük rutinden uzaklaştırın.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 3. Spor -->
+        <article data-pillar="sport" class="pillar-card reveal-item shine-card p-7 rounded-3xl bg-dominant-bg border border-slate-200/80 hover:border-accent/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-accent text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent-dark">
+              Spor & Fiziksel Kapasite
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-secondary-navy mt-5">
+            Aerobik Dayanıklılık, Kuvvet ve Mobilite Çeşitliliği
+          </h3>
+          <p class="text-sm text-secondary-slate mt-2.5 leading-relaxed">
+            İnsan bedeni tek tip harekete uyum sağladığında platoya ulaşır. Kardiyovasküler dayanıklılık, kas kuvveti ve eklem hareket açıklığını farklı günlerde dönüşümlü çalışmak sakatlanma riskini azaltır ve enerji verimliliğini artırır.
+          </p>
+          <ul class="mt-4 space-y-2 text-xs sm:text-sm text-secondary-slate">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Antrenman öncesi dinamik ısınma, sonunda esneme ve soğuma yapın.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Yüksek eforlu günlerin ardından aktif toparlanma veya mobilite ekleyin.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Sürekliliği yoğunluktan üstün tutun; sürdürülebilirlik esastır.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 4. İnsan Vücudu -->
+        <article data-pillar="body" class="pillar-card reveal-item shine-card p-7 rounded-3xl bg-dominant-bg border border-slate-200/80 hover:border-accent/40 hover:shadow-card-hover">
+          <div class="flex items-start justify-between gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-secondary-navy text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-secondary-mist text-secondary-navy">
+              İnsan Vücudu & Fizyoloji
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-secondary-navy mt-5">
+            Sistemler Arası Bağlantı ve Homeostaz
+          </h3>
+          <p class="text-sm text-secondary-slate mt-2.5 leading-relaxed">
+            Kalp-damar sistemi dokulara oksijen taşırken, otonom sinir sistemi (sempatik ve parasempatik dal) stres ve dinlenme geçişini yönetir. Kas-iskelet sistemi ise kemik mineral yoğunluğunu ve postürü korur.
+          </p>
+          <ul class="mt-4 space-y-2 text-xs sm:text-sm text-secondary-slate">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Diyafragmatik nefes egzersizleri vagus sinirini uyararak sakinleştirir.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Uzun oturma sürelerini kısa yürüyüş ve postür molalarıyla bölün.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Vücut sinyallerini (aşırı yorgunluk, eklem ağrısı, nabız) dinleyin.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- İNSAN VÜCUDU SİSTEMLERİ -->
+  <section id="vucut-bilimi" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-item">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-accent">Fizyolojik Rehber</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-secondary-navy mt-2">
+            İnsan Vücudu Nasıl Çalışır?
+          </h2>
+        </div>
+        <p class="text-sm text-secondary-slate max-w-md">
+          Bir vücut sistemine tıklayarak temel görevini ve günlük yaşamda nasıl desteklenebileceğini görün.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start reveal-item">
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5" id="bodySystemButtons">
+          <button type="button" data-system="cardio" class="body-sys-btn text-left p-4 rounded-2xl bg-secondary-navy text-white shadow-md transition-all">
+            <div class="text-xs uppercase tracking-wider text-teal-300 font-semibold">Sistem 01</div>
+            <div class="font-display font-bold text-base mt-1">Kardiyovasküler</div>
+          </button>
+          <button type="button" data-system="muscular" class="body-sys-btn text-left p-4 rounded-2xl bg-dominant-surface text-secondary-navy border border-slate-200 hover:border-accent transition-all">
+            <div class="text-xs uppercase tracking-wider text-accent font-semibold">Sistem 02</div>
+            <div class="font-display font-bold text-base mt-1">Kas & İskelet</div>
+          </button>
+          <button type="button" data-system="nervous" class="body-sys-btn text-left p-4 rounded-2xl bg-dominant-surface text-secondary-navy border border-slate-200 hover:border-accent transition-all">
+            <div class="text-xs uppercase tracking-wider text-accent font-semibold">Sistem 03</div>
+            <div class="font-display font-bold text-base mt-1">Sinir Sistemi</div>
+          </button>
+          <button type="button" data-system="metabolic" class="body-sys-btn text-left p-4 rounded-2xl bg-dominant-surface text-secondary-navy border border-slate-200 hover:border-accent transition-all">
+            <div class="text-xs uppercase tracking-wider text-accent font-semibold">Sistem 04</div>
+            <div class="font-display font-bold text-base mt-1">Metabolik & Sindirim</div>
+          </button>
+        </div>
+
+        <div id="bodySystemDetail" class="lg:col-span-7 p-7 sm:p-8 rounded-3xl bg-dominant-surface border border-slate-200/80 shadow-premium">
+          <div class="flex items-center justify-between gap-3">
+            <span id="sysTag" class="px-3 py-1 rounded-full text-xs font-semibold bg-secondary-mist text-secondary-navy">
+              Oksijen & Dolaşım Verimliliği
+            </span>
+            <span class="text-xs font-semibold text-accent">Bilimsel Özet</span>
+          </div>
+          <h3 id="sysTitle" class="font-display font-extrabold text-2xl text-secondary-navy mt-4">
+            Kardiyovasküler Sistem
+          </h3>
+          <p id="sysDesc" class="text-secondary-slate mt-3 leading-relaxed text-sm sm:text-base">
+            Kalp ve damar ağı, kaslara ve beyne oksijen ile besin taşırken karbondioksit ve metabolik yan ürünlerin uzaklaştırılmasını sağlar. Düzenli aerobik hareket atım hacmini artırarak dinlenik nabzın daha dengeli seyretmesine yardımcı olur.
+          </p>
+          <div class="mt-6 pt-5 border-t border-slate-100 grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-dominant-bg">
+              <div class="text-xs font-bold text-secondary-navy uppercase tracking-wider">Destekleyici Alışkanlık</div>
+              <p id="sysHabit" class="text-xs sm:text-sm text-secondary-slate mt-1.5">
+                Haftanın belirli günlerinde tempolu yürüyüş, koşu, yüzme veya bisiklet ile orta-yüksek eforlu dolaşım uyarımı.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-secondary-mist/60">
+              <div class="text-xs font-bold text-accent-dark uppercase tracking-wider">Kritik Fizyolojik Not</div>
+              <p id="sysNote" class="text-xs sm:text-sm text-secondary-navy mt-1.5">
+                Yetersiz uyku ve kronik sıvı kaybı kan hacmi ve damar esnekliği üzerinde doğrudan yük oluşturabilir.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAFTALIK PROGRAM OLUŞTURUCU -->
+  <section id="program-olusturucu" class="py-20 bg-secondary-navy svg-texture-dark text-white relative overflow-hidden">
+    <div class="ambient-orb w-96 h-96 bg-accent/20 -bottom-24 -right-24"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 reveal-item">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-accent/20 text-teal-200 border border-accent/30">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Kişiselleştirilmiş Haftalık Plan Motoru
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-3">
+          Yapabileceğiniz Sporları Seçin, Her Gün Farklı Hedefli Haftalık Programınız Hazırlansın
+        </h2>
+        <p class="text-slate-300 mt-3 text-sm sm:text-base leading-relaxed">
+          Seçtiğiniz sporlara göre Pazartesi'den Pazar'a <strong>aynı hedefleri tekrarlamayan</strong>, her gün farklı bir fizyolojik odak, spor seansı, beslenme notu ve uyku/toparlanma hedefi sunan dinamik bir program oluşturulur.
+        </p>
+      </div>
+
+      <div class="bg-dominant-surface text-secondary-navy rounded-3xl p-6 sm:p-8 shadow-2xl reveal-item">
+        <form id="weeklyPlannerForm" class="space-y-7">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <label class="font-display font-bold text-base text-secondary-navy">
+                1. Yapabildiğiniz veya Yapmaktan Hoşlandığınız Sporları Seçin
+              </label>
+              <span id="selectedSportsCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-secondary-mist text-accent-dark">
+                3 spor seçildi
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5" id="sportsSelector"></div>
+            <p id="sportsError" class="hidden text-xs font-semibold text-rose-600 mt-2">
+              Lütfen en az 1 spor seçin.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div>
+              <label for="fitnessLevel" class="block text-xs font-bold uppercase tracking-wider text-secondary-slate mb-2">
+                2. Mevcut Tempo / Seviye
+              </label>
+              <select id="fitnessLevel" class="w-full px-4 py-3 rounded-xl bg-dominant-bg border border-slate-200 text-sm font-medium text-secondary-navy focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20">
+                <option value="baslangic">Başlangıç (Temel & Sürdürülebilir)</option>
+                <option value="orta" selected>Orta Seviye (Dengeli Gelişim)</option>
+                <option value="ileri">İleri Seviye (Yüksek Adaptasyon)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sleepTarget" class="block text-xs font-bold uppercase tracking-wider text-secondary-slate mb-2">
+                3. Hedef Uyku Süresi
+              </label>
+              <select id="sleepTarget" class="w-full px-4 py-3 rounded-xl bg-dominant-bg border border-slate-200 text-sm font-medium text-secondary-navy focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20">
+                <option value="7.5 saat">7.5 Saat (5 Döngü)</option>
+                <option value="8 saat" selected>8 Saat (Optimal Toparlanma)</option>
+                <option value="8.5+ saat">8.5+ Saat (Yoğun Yenilenme)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="primaryGoal" class="block text-xs font-bold uppercase tracking-wider text-secondary-slate mb-2">
+                4. Genel Yaşam Önceliği
+              </label>
+              <select id="primaryGoal" class="w-full px-4 py-3 rounded-xl bg-dominant-bg border border-slate-200 text-sm font-medium text-secondary-navy focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20">
+                <option value="denge" selected>Genel Sağlık & Enerji Dengesi</option>
+                <option value="dayaniklilik">Kardiyo & Metabolik Dayanıklılık</option>
+                <option value="kuvvet">Kas Kuvveti & Postür Desteği</option>
+                <option value="stres">Stres Azaltma, Esneklik & Uyku</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100">
+            <p class="text-xs text-secondary-slate">
+              Her gün farklı bir fizyolojik hedefle eşleşir; aynı hedef haftanın günlerinde tekrarlanmaz.
+            </p>
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                id="shufflePlanBtn"
+                class="px-4 py-3 rounded-xl bg-dominant-bg hover:bg-secondary-mist text-secondary-navy border border-slate-200 text-sm font-semibold transition-all inline-flex items-center gap-2"
+              >
+                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Farklı Kombinasyon Üret</span>
+              </button>
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-accent hover:bg-accent-dark text-white text-sm font-bold shadow-lg shadow-accent/25 transition-all hover:-translate-y-0.5"
+              >
+                Haftalık Programı Oluştur
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="weeklyPlanOutput" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- BİLİMSEL İLKELER -->
+  <section id="bilimsel-notlar" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-dominant-surface border border-slate-200/80 p-8 sm:p-10 shadow-premium reveal-item">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-accent">Bilimsel Şeffaflık</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-secondary-navy">
+              Bilimsel İlkeler & Kişisel Sağlık Sorumluluğu
+            </h2>
+            <p class="text-sm sm:text-base text-secondary-slate leading-relaxed">
+              <strong>Healty life</strong> üzerindeki tüm öneriler genel fizyoloji, uyku bilimi, dengeli beslenme ve egzersiz adaptasyonu ilkelerine dayanır. Kronik rahatsızlığınız, sakatlığınız veya düzenli kullandığınız ilaçlar varsa spor ve beslenme değişikliklerinden önce hekiminize danışmanız en güvenli yaklaşımdır.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <div class="p-4 rounded-2xl bg-secondary-mist/70 border border-accent/20">
+              <div class="text-xs font-bold text-secondary-navy">30-60-10 Tasarım Prensibi</div>
+              <div class="text-xs text-secondary-slate mt-1">
+                %60 ferah zemin, %30 yapısal güven tonları, %10 kararlı aksan vurgusu.
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-dominant-bg border border-slate-200">
+              <div class="text-xs font-bold text-accent-dark">Tekdüzelik Karşıtı Planlama</div>
+              <div class="text-xs text-secondary-slate mt-1">
+                Her güne ayrı fizyolojik hedef atanarak adaptasyon ve motivasyon korunur.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="bg-dominant-surface border-t border-slate-200/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img
+          src="logo.jpg"
+          alt="Healty life logosu"
+          class="w-10 h-10 rounded-xl object-contain bg-dominant-bg p-1 border border-slate-200"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <span class="font-display font-bold text-secondary-navy">Healty life</span>
+          <span class="block text-xs text-secondary-slate">Uyku - Beslenme - Spor - İnsan Vücudu</span>
+        </div>
+      </div>
+      <p class="text-xs text-secondary-slate text-center sm:text-right">
+        <span id="currentYear"></span> Healty life. Bilimsel farkındalık ve kişisel planlama platformu.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const progressBar = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = percent + '%';
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-item').forEach((el) => revealObserver.observe(el));
+
+    const pillarBtns = document.querySelectorAll('.pillar-btn');
+    const pillarCards = document.querySelectorAll('.pillar-card');
+
+    pillarBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        pillarBtns.forEach((b) => {
+          b.classList.remove('bg-secondary-navy', 'text-white');
+          b.classList.add('bg-dominant-bg', 'text-secondary-slate');
+        });
+        btn.classList.remove('bg-dominant-bg', 'text-secondary-slate');
+        btn.classList.add('bg-secondary-navy', 'text-white');
+
+        pillarCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.pillar === filter;
+          card.style.display = match ? '' : 'none';
+          if (match) {
+            requestAnimationFrame(() => card.classList.add('is-visible'));
+          }
+        });
+      });
+    });
+
+    const bodySystemsData = {
+      cardio: {
+        tag: 'Oksijen & Dolaşım Verimliliği',
+        title: 'Kardiyovasküler Sistem',
+        desc: 'Kalp ve damar ağı, kaslara ve beyne oksijen ile besin taşırken karbondioksit ve metabolik yan ürünlerin uzaklaştırılmasını sağlar. Düzenli aerobik hareket atım hacmini artırarak dinlenik nabzın daha dengeli seyretmesine yardımcı olur.',
+        habit: 'Haftanın belirli günlerinde tempolu yürüyüş, koşu, yüzme veya bisiklet ile orta-yüksek eforlu dolaşım uyarımı.',
+        note: 'Yetersiz uyku ve kronik sıvı kaybı kan hacmi ve damar esnekliği üzerinde doğrudan yük oluşturabilir.'
+      },
+      muscular: {
+        tag: 'Kuvvet, Postür & Kemik Sağlığı',
+        title: 'Kas & İskelet Sistemi',
+        desc: 'Kaslar eklemler üzerinden kuvvet üretir, postürü destekler ve glikoz depolamada önemli rol oynar. Mekanik yüklenme ise kemik mineral yoğunluğunun korunmasına katkı sağlar.',
+        habit: 'Vücut ağırlığı, direnç lastikleri veya ağırlıklarla büyük kas gruplarını dengeli çalıştıran seanslar ve mobilite.',
+        note: 'Kas gelişimi antrenman sırasında değil, yeterli protein ve uyku ile gerçekleşen dinlenme fazında tamamlanır.'
+      },
+      nervous: {
+        tag: 'Sinyal İletimi, Odak & Stres Dengesi',
+        title: 'Sinir Sistemi',
+        desc: 'Merkezi ve otonom sinir sistemi çevresel uyaranları işler, hareket koordinasyonunu sağlar ve sempatik (aktivasyon) ile parasempatik (dinlenme-sindirim) dengesini yönetir.',
+        habit: 'Yavaş nefes çalışmaları, gün ışığı maruziyeti ve gün sonu zihinsel yavaşlama rutinleri.',
+        note: 'Sürekli yüksek stres ve düzensiz uyku, otonom sinir sisteminin toparlanma kapasitesini zorlayabilir.'
+      },
+      metabolic: {
+        tag: 'Enerji Dönüşümü & Bağırsak Ekosistemi',
+        title: 'Metabolik & Sindirim Sistemi',
+        desc: 'Besinlerin sindirimi, emilimi ve hücresel enerjiye (ATP) dönüştürülmesi metabolik esnekliği belirler. Bağırsak mikrobiyotası bağışıklık ve nörokimyasal dengeyle çift yönlü iletişim kurar.',
+        habit: 'Lif açısından zengin bitkisel gıdalar, yeterli protein, düzenli öğün zamanlaması ve gün boyu su tüketimi.',
+        note: 'Çok geç saatlerde ağır öğünler tüketmek uyku kalitesini ve gece metabolik dinlenmesini etkileyebilir.'
+      }
+    };
+
+    const sysBtns = document.querySelectorAll('.body-sys-btn');
+    const sysTag = document.getElementById('sysTag');
+    const sysTitle = document.getElementById('sysTitle');
+    const sysDesc = document.getElementById('sysDesc');
+    const sysHabit = document.getElementById('sysHabit');
+    const sysNote = document.getElementById('sysNote');
+
+    sysBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.system;
+        const info = bodySystemsData[key];
+        if (!info) return;
+
+        sysBtns.forEach((b) => {
+          b.classList.remove('bg-secondary-navy', 'text-white', 'shadow-md');
+          b.classList.add('bg-dominant-surface', 'text-secondary-navy', 'border', 'border-slate-200');
+          const sub = b.querySelector('div:first-child');
+          if (sub) {
+            sub.classList.remove('text-teal-300');
+            sub.classList.add('text-accent');
+          }
+        });
+
+        btn.classList.remove('bg-dominant-surface', 'text-secondary-navy', 'border', 'border-slate-200');
+        btn.classList.add('bg-secondary-navy', 'text-white', 'shadow-md');
+        const activeSub = btn.querySelector('div:first-child');
+        if (activeSub) {
+          activeSub.classList.remove('text-accent');
+          activeSub.classList.add('text-teal-300');
+        }
+
+        sysTag.textContent = info.tag;
+        sysTitle.textContent = info.title;
+        sysDesc.textContent = info.desc;
+        sysHabit.textContent = info.habit;
+        sysNote.textContent = info.note;
+      });
+    });
+
+    const availableSports = [
+      { id: 'kosu', name: 'Koşu / Tempolu Yürüyüş', tag: 'Kardiyo', duration: '35-45 dk', tip: 'Sabah gün ışığı ile açık havada veya koşu bandında nefes-ritim uyumu.' },
+      { id: 'yuzme', name: 'Yüzme', tag: 'Tam Vücut', duration: '30-45 dk', tip: 'Eklemlere binen darbe yükünü azaltarak tüm vücut kaslarını ve akciğer kapasitesini çalıştırır.' },
+      { id: 'bisiklet', name: 'Bisiklet', tag: 'Dayanıklılık', duration: '40-55 dk', tip: 'Alt ekstremite kas dayanıklılığı ve aerobik kapasite için düşük darbeli ritmik sürüş.' },
+      { id: 'agirlik', name: 'Direnç / Ağırlık Antrenmanı', tag: 'Kuvvet', duration: '40-50 dk', tip: 'İtiş-çekiş veya bacak-gövde kuvvet hareketleriyle kas ve kemik uyarımı.' },
+      { id: 'yoga', name: 'Yoga & Mobilite', tag: 'Esneklik', duration: '25-40 dk', tip: 'Eklem hareket açıklığı, derin nefes ve parasempatik sinir sistemi aktivasyonu.' },
+      { id: 'pilates', name: 'Pilates & Core', tag: 'Postür', duration: '30-40 dk', tip: 'Derin karın/sırt kasları, omurga stabilitesi ve kontrollü nefes çalışması.' },
+      { id: 'raket', name: 'Tenis / Badminton / Masa Tenisi', tag: 'Refleks', duration: '40-50 dk', tip: 'Çeviklik, el-göz koordinasyonu ve aralıklı efor (interval) hızlanmaları.' }
+    ];
+
+    const uniqueDailyGoals = [
+      {
+        day: 'Pazartesi',
+        goalTitle: 'Sirkadiyen Başlangıç & Aerobik Uyanış',
+        focusArea: 'Kardiyovasküler & Sirkadiyen Ritim',
+        nutritionTip: 'Kompleks karbonhidrat + yumurta/yoğurt ile dengeli kahvaltı; öğleden sonra kafeini kesin.',
+        recoveryTip: 'Sabah 10-15 dk doğal gün ışığı; akşam sabit saatte uykuya geçiş.'
+      },
+      {
+        day: 'Salı',
+        goalTitle: 'Kas Kuvveti & Postür Stabilitesi',
+        focusArea: 'Kas-İskelet Sistemi',
+        nutritionTip: 'Antrenman sonrası 25-35 g kaliteli protein ve potasyum/magnezyum içeren sebzeler.',
+        recoveryTip: 'Omuz ve kalça fleksorleri için 8 dakikalık akşam esnemesi.'
+      },
+      {
+        day: 'Çarşamba',
+        goalTitle: 'Metabolik Esneklik & Kan Şekeri Dengesi',
+        focusArea: 'Metabolik & Sindirim Sağlığı',
+        nutritionTip: 'Her öğünde lifli yeşillik + sağlıklı yağ (zeytinyağı, ceviz, avokado) önceliği.',
+        recoveryTip: 'Yemek sonrası 10-15 dakikalık hafif yürüyüş ile glikoz kullanımını destekleyin.'
+      },
+      {
+        day: 'Perşembe',
+        goalTitle: 'Nöromüsküler Hız, Refleks & Koordinasyon',
+        focusArea: 'Sinir Sistemi & Çeviklik',
+        nutritionTip: 'Omega-3 açısından zengin öğün ve elektrolit/su dengesine dikkat.',
+        recoveryTip: 'Seans sonunda 3 dakika yavaş burun nefesi ile nabız düşürme.'
+      },
+      {
+        day: 'Cuma',
+        goalTitle: 'Aktif Toparlanma, Mobilite & Eklem Akıcılığı',
+        focusArea: 'Eklem Sağlığı & Fasia',
+        nutritionTip: 'Antioksidan zengini renkli meyve/sebzeler ve hafif, kolay sindirilebilir akşam öğünü.',
+        recoveryTip: 'Haftanın yorgunluğunu atmak için düşük tempolu akış ve sıcak duş.'
+      },
+      {
+        day: 'Cumartesi',
+        goalTitle: 'Uzun Süreli Dayanıklılık & Açık Hava Keşfi',
+        focusArea: 'Aerobik Kapasite & Zihinsel Ferahlık',
+        nutritionTip: 'Uzun aktivite öncesi ve sonrasında düzenli su ve dengeli enerji alımı.',
+        recoveryTip: 'Dijital ekranları azaltıp doğada veya açık alanda vakit geçirme.'
+      },
+      {
+        day: 'Pazar',
+        goalTitle: 'Derin Hücresel Yenilenme & Haftalık Hazırlık',
+        focusArea: 'Parasempatik Onarım & Uyku Kalitesi',
+        nutritionTip: 'Haftalık taze alışveriş/öğün planı; akşam geç saatte ağır yiyeceklerden kaçınma.',
+        recoveryTip: 'Erken dinlenme ve yeni haftaya hazır başlamak için net uyku/uyanma saati.'
+      }
+    ];
+
+    const sportsSelectorEl = document.getElementById('sportsSelector');
+    const selectedSportsCountEl = document.getElementById('selectedSportsCount');
+    const sportsErrorEl = document.getElementById('sportsError');
+    const weeklyPlanOutputEl = document.getElementById('weeklyPlanOutput');
+    const plannerForm = document.getElementById('weeklyPlannerForm');
+    const shufflePlanBtn = document.getElementById('shufflePlanBtn');
+
+    let selectedSportIds = new Set(['kosu', 'agirlik', 'yoga']);
+    let rotationOffset = 0;
+
+    function renderSportPills() {
+      sportsSelectorEl.innerHTML = '';
+      availableSports.forEach((sport) => {
+        const isSelected = selectedSportIds.has(sport.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `sport-pill px-4 py-2.5 rounded-2xl border text-left transition-all duration-200 flex items-center gap-2.5 ${
+          isSelected
+            ? 'active'
+            : 'bg-dominant-bg text-secondary-navy border-slate-200 hover:border-accent'
+        }`;
+        btn.innerHTML = `
+          <span class="font-semibold text-xs sm:text-sm">${sport.name}</span>
+          <span class="sport-badge px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+            isSelected ? 'bg-accent text-white' : 'bg-white text-secondary-slate border border-slate-200'
+          }">${sport.tag}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (selectedSportIds.has(sport.id)) {
+            selectedSportIds.delete(sport.id);
+          } else {
+            selectedSportIds.add(sport.id);
+          }
+          selectedSportsCountEl.textContent = `${selectedSportIds.size} spor seçildi`;
+          if (selectedSportIds.size > 0) {
+            sportsErrorEl.classList.add('hidden');
+          }
+          renderSportPills();
+        });
+
+        sportsSelectorEl.appendChild(btn);
+      });
+    }
+
+    function getLevelMultiplier(level) {
+      if (level === 'baslangic') return 'Hafif-Orta Tempo';
+      if (level === 'ileri') return 'Yüksek Odak & Tempo';
+      return 'Orta Tempo';
+    }
+
+    function generateWeeklyPlan() {
+      if (selectedSportIds.size === 0) {
+        sportsErrorEl.classList.remove('hidden');
+        return;
+      }
+      sportsErrorEl.classList.add('hidden');
+
+      const chosenSports = availableSports.filter((s) => selectedSportIds.has(s.id));
+      const level = document.getElementById('fitnessLevel').value;
+      const sleepTarget = document.getElementById('sleepTarget').value;
+      const tempoLabel = getLevelMultiplier(level);
+
+      const rotatedGoals = uniqueDailyGoals.map((_, idx) => {
+        return uniqueDailyGoals[(idx + rotationOffset) % uniqueDailyGoals.length];
+      });
+
+      weeklyPlanOutputEl.innerHTML = '';
+
+      rotatedGoals.forEach((dayGoal, dayIndex) => {
+        const sport = chosenSports[(dayIndex + rotationOffset) % chosenSports.length];
+        const isRestOrLight = dayIndex === 6 && chosenSports.length >= 3;
+
+        const sportLine = isRestOrLight
+          ? `Aktif Dinlenme / Hafif ${sport.name} (20-25 dk)`
+          : `${sport.name} (${sport.duration} - ${tempoLabel})`;
+
+        const card = document.createElement('div');
+        card.className = 'shine-card rounded-3xl bg-dominant-surface text-secondary-navy p-5 sm:p-6 border border-slate-200/80 shadow-xl flex flex-col justify-between';
+        card.style.animation = `fadeInCard 0.45s ease ${dayIndex * 0.05}s both`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <span class="font-display font-extrabold text-base text-secondary-navy">${dayGoal.day}</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-accent/10 text-accent-dark">
+                Hedef #${dayIndex + 1}
+              </span>
+            </div>
+
+            <div class="mt-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-accent">${dayGoal.focusArea}</div>
+              <h3 class="font-display font-bold text-base text-secondary-navy mt-1 leading-snug">
+                ${dayGoal.goalTitle}
+              </h3>
+            </div>
+
+            <div class="mt-4 space-y-2.5 text-xs text-secondary-slate">
+              <div class="p-3 rounded-2xl bg-secondary-mist/70 border border-accent/15">
+                <span class="block font-bold text-secondary-navy mb-0.5">Spor Planı</span>
+                <span class="font-medium text-secondary-navy">${sportLine}</span>
+                <p class="text-[11px] text-secondary-slate mt-1">${sport.tip}</p>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-dominant-bg border border-slate-200/70">
+                <span class="block font-bold text-secondary-navy mb-0.5">Beslenme Odağı</span>
+                <p class="leading-relaxed">${dayGoal.nutritionTip}</p>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-dominant-subtle/80">
+                <span class="block font-bold text-accent-dark mb-0.5">Uyku & Toparlanma (${sleepTarget})</span>
+                <p class="leading-relaxed">${dayGoal.recoveryTip}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-secondary-slate">
+            <span>Öncelik: ${document.getElementById('primaryGoal').selectedOptions[0].text.split(' ')[0]}</span>
+            <span class="text-accent">Farklı Gün Hedefi</span>
+          </div>
+        `;
+
+        weeklyPlanOutputEl.appendChild(card);
+      });
+    }
+
+    plannerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      generateWeeklyPlan();
+    });
+
+    shufflePlanBtn.addEventListener('click', () => {
+      rotationOffset = (rotationOffset + 1) % uniqueDailyGoals.length;
+      generateWeeklyPlan();
+    });
+
+    renderSportPills();
+    generateWeeklyPlan();
+  </script>
+</body>
+</html>
